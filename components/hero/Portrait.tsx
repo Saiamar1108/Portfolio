@@ -24,7 +24,7 @@ const SIZES =
  * Hero portrait: the full-colour cut-out, faded into the page on the
  * lower body and outer edges. No frame, no interaction.
  *
- * The source photo is 1024 x 1364, so that is the most detail there is:
+ * The source photo is 1086 x 1448, so that is the most detail there is:
  * next/image never enlarges past it. It is served as AVIF/WebP at quality
  * 90 (the default 75 visibly smears skin and hair on an already
  * compressed photo).
@@ -41,10 +41,10 @@ export function Portrait({ preload = false }: { preload?: boolean }) {
             "radial-gradient(closest-side at 50% 36%, rgb(242 241 237 / 0.10), rgb(242 241 237 / 0.035) 55%, transparent 100%)",
         }}
       />
-      <div className="relative aspect-[1024/1364] w-full" style={MASK}>
+      <div className="relative aspect-[1086/1448] w-full" style={MASK}>
         <Image
           src="/images/portrait-cutout.png"
-          alt={`Portrait of ${site.name}, wearing glasses and a dark brown shirt.`}
+          alt={`Portrait of ${site.name}, wearing glasses and a black blazer over a black shirt.`}
           fill
           preload={preload}
           loading={preload ? "eager" : "lazy"}

@@ -36,15 +36,15 @@ Adding a project: add an entry to `lib/projects.ts`, then create `app/projects/<
 
 ## Portraits
 
-`public/images/portrait-cutout.png` is generated from the source photo. Every fully opaque pixel is the original photo, byte for byte; only the outline (hair, ears, shirt edge) gets a soft alpha:
+`public/images/portrait-cutout.png` is generated from the source photo. Every fully opaque pixel is the original photo, byte for byte; only the outline (hair, ears, blazer edge) gets a soft alpha:
 
 ```bash
-python3 scripts/make-portraits.py assets/portrait-source.jpg public/images
+python3 scripts/make-portraits.py assets/portrait-source.png public/images
 ```
 
-The photo keeps its natural colour: the script only removes the white background (classical matte, no generative retouching). Requires Python 3 with Pillow, numpy and scipy. `next/image` serves it as AVIF/WebP at the right size. `assets/og-portrait.jpg` is a small copy used by the Open Graph image.
+The photo keeps its natural colour: the script only removes the background, using a mask from Apple's on-device Vision framework (`scripts/portrait-mask.swift`, macOS 14+ with the Swift toolchain); no generative retouching. Requires Python 3 with Pillow, numpy and scipy. `next/image` serves it as AVIF/WebP at the right size. `assets/og-portrait.jpg` is a small copy used by the Open Graph image.
 
-**Resolution.** The current source is 1024 × 1364, which covers phones, tablets and standard desktop screens at full sharpness but is stretched about 1.3× on high-DPI (Retina) desktops. For a sharper hero there, replace `assets/portrait-source.jpg` with a higher-resolution original of the same shot (straight from the camera or phone, ideally 2000px+ wide, on the same light background) and rerun the script. Don't use an AI upscaler: it repaints facial detail. The hero is served as AVIF (WebP fallback) at quality 90 (`images.qualities` in `next.config.ts`); `next/image` never enlarges past the source.
+**Resolution.** The current source is 1086 × 1448, which covers phones, tablets and standard desktop screens at full sharpness but is stretched about 1.2× on high-DPI (Retina) desktops. For a sharper hero there, replace `assets/portrait-source.png` with a higher-resolution original of the same shot (ideally 2000px+ wide) and rerun the script; if its proportions differ, update the `aspect-[…]` class in `components/hero/Portrait.tsx`. Don't use an AI upscaler: it repaints facial detail. The hero is served as AVIF (WebP fallback) at quality 90 (`images.qualities` in `next.config.ts`); `next/image` never enlarges past the source.
 
 ## Structure
 
@@ -63,7 +63,7 @@ components/
   motion/ZoomTransition   reusable scroll-linked typography transition
 hooks/                    useMediaQuery, useReducedMotion
 lib/                      content + config
-scripts/make-portraits.py
+scripts/make-portraits.py, portrait-mask.swift
 ```
 
 ## Motion and accessibility
