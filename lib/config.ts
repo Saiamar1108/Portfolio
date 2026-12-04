@@ -1,0 +1,101 @@
+/**
+ * Single source of truth for personal details and links.
+ *
+ * Any link left as `null` is hidden everywhere on the site (navigation,
+ * hero, contact, footer). Fill one in and it appears automatically.
+ */
+
+export const site = {
+  name: "Sai Amar Chaitanya",
+  role: "AI & Software Engineer",
+  location: "Hyderabad, India",
+  url: "https://saiamarchaitanya.dev",
+  description:
+    "Sai Amar Chaitanya is an AI & software engineer from Hyderabad building full-stack applications and AI-powered products.",
+  intro:
+    "Building intelligent products and engineering meaningful digital experiences.",
+
+  /** Short factual status line shown in the hero. Set to null to hide. */
+  status: "Software Developer Student Intern at Mage Data" as string | null,
+
+  links: {
+    github: "https://github.com/Saiamar1108",
+    leetcode: "https://leetcode.com/u/Saiamar1108/",
+    codeforces: "https://codeforces.com/profile/A_SAI_AMAR_CHAITANYA",
+    codechef: "https://www.codechef.com/users/sai_amar",
+    linkedin: "https://www.linkedin.com/in/saiamarchaitanya/" as string | null,
+    /** plain address, e.g. "you@example.com" (rendered as mailto:) */
+    email: "saiamar110869@gmail.com" as string | null,
+    /** path under /public, e.g. "/resume/sai-amar-chaitanya.pdf" */
+    resume: null as string | null,
+  },
+} as const;
+
+export type LinkKey = "github" | "linkedin" | "leetcode" | "codeforces" | "codechef" | "email" | "resume";
+
+export type SiteLink = {
+  key: LinkKey;
+  label: string;
+  href: string;
+  external: boolean;
+  /** handle or short descriptor shown next to the label */
+  detail: string;
+};
+
+/** Every configured link, in display order. Unset links are omitted. */
+export function getLinks(keys?: LinkKey[]): SiteLink[] {
+  const l = site.links;
+  const all: (SiteLink | null)[] = [
+    l.github ? {
+      key: "github",
+      label: "GitHub",
+      href: l.github,
+      external: true,
+      detail: "Saiamar1108",
+    } : null,
+    l.linkedin ? {
+      key: "linkedin",
+      label: "LinkedIn",
+      href: l.linkedin,
+      external: true,
+      detail: "in/saiamarchaitanya",
+    } : null,
+    l.leetcode ? {
+      key: "leetcode",
+      label: "LeetCode",
+      href: l.leetcode,
+      external: true,
+      detail: "Saiamar1108",
+    } : null,
+    l.codeforces ? {
+      key: "codeforces",
+      label: "Codeforces",
+      href: l.codeforces,
+      external: true,
+      detail: "A_SAI_AMAR_CHAITANYA",
+    } : null,
+    l.codechef ? {
+      key: "codechef",
+      label: "CodeChef",
+      href: l.codechef,
+      external: true,
+      detail: "sai_amar",
+    } : null,
+    l.email ? {
+      key: "email",
+      label: "Email",
+      href: `mailto:${l.email}`,
+      external: false,
+      detail: l.email,
+    } : null,
+    l.resume ? {
+      key: "resume",
+      label: "Resume",
+      href: l.resume,
+      external: true,
+      detail: "PDF",
+    } : null,
+  ];
+  const links = all.filter((x): x is SiteLink => Boolean(x));
+  return keys ? links.filter((x) => keys.includes(x.key)) : links;
+}
