@@ -134,6 +134,109 @@ export const projects: Project[] = [
       "Demand forecasting is planned, not implemented.",
     ],
   },
+  {
+    slug: "connect",
+    index: "02",
+    name: "CONNECT",
+    title: "University Grievance Portal",
+    kind: "Full-stack product",
+    summary:
+      "A portal where students raise grievances, get a ticket number and follow progress, while Success Coaches, HODs and the Vice Chancellor each work from their own dashboard. Who can see and change what is enforced in the database.",
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Motion",
+      "Recharts",
+    ],
+    links: { live: "https://connect-mrvtc.vercel.app/", repo: "https://github.com/Saiamar1108/connect" },
+    screenshot: {
+      src: "/images/projects/connect-landing.webp",
+      alt: "CONNECT landing page: headline 'Your Voice Matters. We're Listening.', Raise a Grievance and Track Your Ticket buttons, and an illustrated student beside a sample ticket numbered CON-2026-0042.",
+      width: 2000,
+      height: 1250,
+      caption: "Landing page, live at connect-mrvtc.vercel.app",
+    },
+    problem: [
+      "A student with a complaint needs to know three things: that it was received, who has it, and what happened next.",
+      "CONNECT gives every grievance a ticket number, an owner and a recorded history, and gives staff a clear path for passing it up when they can't resolve it themselves.",
+    ],
+    built: [
+      "A Next.js App Router frontend with a landing page, public ticket tracking, student and staff sign-in, and a separate dashboard for each of the four roles.",
+      "A PostgreSQL schema on Supabase that generates ticket numbers, assigns each new grievance to the Success Coach in the student's section with the fewest open tickets, and records every status change.",
+      "An access model built on Row Level Security, with a database test suite of 82 checks covering role injection, cross-student access, escalation, storage and ticket limits.",
+    ],
+    architecture: {
+      caption: "Request path from the browser to the database",
+      stages: [
+        {
+          label: "Client",
+          nodes: [
+            { title: "Next.js 16 + React 19", detail: "Landing, tracking, role dashboards" },
+            { title: "Charts", detail: "Recharts views for the Vice Chancellor" },
+          ],
+        },
+        {
+          label: "Server",
+          nodes: [
+            { title: "Route protection", detail: "Session refresh, signed-out redirects" },
+            { title: "Server actions", detail: "Session and role checked again" },
+          ],
+        },
+        {
+          label: "Rules",
+          nodes: [
+            { title: "Row Level Security", detail: "Policies on every table" },
+            { title: "Staff functions", detail: "Status, escalation, assignment" },
+            { title: "Triggers", detail: "Ticket numbers, auto-assignment, limits" },
+          ],
+        },
+        {
+          label: "Data",
+          nodes: [
+            { title: "Supabase Postgres", detail: "Profiles, grievances, messages, history" },
+            { title: "Private storage", detail: "Attachments through expiring links" },
+          ],
+        },
+      ],
+    },
+    decisions: [
+      {
+        title: "Put the rules in the database",
+        body: "Every request runs as the signed-in user under Row Level Security. A student who calls the API directly still can't read someone else's grievance or change a status.",
+      },
+      {
+        title: "Change status in one place only",
+        body: "Status changes, escalations and assignments go through database functions that check the caller's role and write the history entry in the same transaction, so the timeline can't drift from the ticket.",
+      },
+      {
+        title: "Never trust a role from the browser",
+        body: "Public registration always creates a student. Staff accounts are created by an administrator with a local script, and users can't edit their own role or section.",
+      },
+      {
+        title: "Track in public, reveal little",
+        body: "Anyone with a ticket number and its registered email can check progress without signing in, but they see only its status, category and section, never what the student wrote.",
+      },
+    ],
+    features: [
+      "Unique ticket numbers and a status timeline",
+      "Automatic assignment to the least-loaded Success Coach",
+      "Escalation from Success Coach to HOD to Vice Chancellor",
+      "Conversation between students and staff on each ticket",
+      "Private file attachments",
+      "Public ticket tracking",
+      "University-wide overview with charts for the Vice Chancellor",
+      "Per-student ticket limits to prevent spam",
+    ],
+    limitations: [
+      "Staff accounts are created from a script; there is no admin screen.",
+      "Sections are set up in the database schema rather than in the app.",
+      "Each ticket allows one optional attachment.",
+    ],
+  },
 ];
 
 export function getProject(slug: string) {
