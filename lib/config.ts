@@ -5,11 +5,22 @@
  * hero, contact, footer). Fill one in and it appears automatically.
  */
 
+/**
+ * Public URL, used for canonical links, the sitemap and Open Graph tags.
+ * Set NEXT_PUBLIC_SITE_URL once a custom domain is attached; on Vercel the
+ * production URL is picked up automatically.
+ */
+const url =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const site = {
   name: "Sai Amar Chaitanya",
   role: "AI & Software Engineer",
   location: "Hyderabad, India",
-  url: "https://saiamarchaitanya.dev",
+  url,
   description:
     "Sai Amar Chaitanya is an AI & software engineer from Hyderabad building full-stack applications and AI-powered products.",
   intro:

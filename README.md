@@ -1,4 +1,4 @@
-# saiamarchaitanya.dev
+# Sai Amar Chaitanya — portfolio
 
 Personal portfolio of Sai Amar Chaitanya, AI & Software Engineer.
 
@@ -80,5 +80,4 @@ scripts/make-portraits.py, portrait-mask.swift
 1. Push this repository to GitHub.
 2. In Vercel, **Add New → Project**, import the repository. The framework is detected as Next.js. Keep the default build command (`next build`) and output settings.
 3. No environment variables are needed.
-4. After the first deploy, add `saiamarchaitanya.dev` under **Settings → Domains** and set the DNS records Vercel shows at your registrar.
-5. `site.url` in `lib/config.ts` drives canonical URLs, the sitemap and Open Graph tags. Change it if you deploy to a different domain.
+4. The site uses its `vercel.app` address automatically. If you buy a domain, add it under **Settings → Domains**, set the DNS records Vercel shows, and set `NEXT_PUBLIC_SITE_URL` to it.

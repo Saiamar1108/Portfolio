@@ -23,7 +23,7 @@ export default function OpengraphImage() {
             <div style={{ fontSize: 92, lineHeight: 1, letterSpacing: -3, color: "#a3a39e" }}>Chaitanya</div>
             <div style={{ marginTop: 32, fontSize: 22, letterSpacing: 4, textTransform: "uppercase" }}>{site.role}</div>
           </div>
-          <div style={{ fontSize: 20, color: "#a3a39e" }}>saiamarchaitanya.dev</div>
+          <div style={{ fontSize: 20, color: "#a3a39e" }}>{new URL(site.url).host}</div>
         </div>
         <img src={src} width={473} height={630} alt="" style={{ objectFit: "cover" }} />
       </div>
