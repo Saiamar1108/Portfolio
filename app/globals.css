@@ -1,65 +1,71 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #0a0a0a;
-  --color-ink-2: #111111;
-  --color-ink-3: #161616;
-  --color-paper: #f2f1ed;
-  --color-muted: #a3a39e;
-  --color-faint: #6f6f6b;
-  --color-line: #343434;
-  --color-line-soft: #232323;
-  /* the one accent: used sparingly for emphasis, never for large fills
-     except the marquee band */
-  --color-accent: #ff5a2c;
-  --color-accent-deep: #d8431a; /* accent on light backgrounds */
+/* Colour roles. The values are below. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* White, dark text, a light grey and one blue (the opening is dark: see .hero). The blue marks what you
+   can press and what is happening in a scene; nothing else is coloured. */
+:root {
+  color-scheme: light;
+  --ground: #ffffff;
+  --fg: #15181e;
+  --muted: #555c68;
+  --line: #dfe2e7;
+  --panel: #f5f6f8;
+  --accent: #1d4fc4;
+  --on-accent: #ffffff;
 }
 
 @layer base {
   html {
-    background: var(--color-ink);
-    color: var(--color-paper);
-    color-scheme: dark;
+    background: var(--ground);
+    color: var(--fg);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
-
   body {
-    overflow-x: clip; /* scroll-driven drift must never create sideways scroll */
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    line-height: 1.5;
   }
-
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-ink);
+    background: var(--accent);
+    color: var(--on-accent);
   }
-
   :focus-visible {
-    outline: 1px solid var(--color-accent);
-    outline-offset: 4px;
-    border-radius: 1px;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
-
+  /* sections take focus after a menu jump; they are not controls */
+  section:focus,
+  main:focus {
+    outline: none;
+  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
     }
   }
-
+  /* Lenis (Motion.tsx) does the smoothing while it runs */
+  html.lenis {
+    scroll-behavior: auto;
+  }
   [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 4rem;
   }
 }
 
 @layer components {
-  /* 12-column page grid with consistent gutters */
   .shell {
     width: 100%;
     max-width: 88rem;
@@ -72,42 +78,278 @@
     }
   }
 
-  .label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
+  /* One family: semibold and slightly tight for headings, normal for text. */
   .display {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
 
-  .link-underline {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.4s var(--ease-out-soft);
+  .label {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--muted);
   }
-  .link-underline:hover,
-  .link-underline:focus-visible {
-    background-size: 100% 1px;
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-thickness 0.2s;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Project scenes. On large screens with motion allowed the scene is tall
+     and its stage sticks while the story plays (Motion.tsx). Everywhere
+     else it is a normal section showing the finished state. */
+  .scene-stage {
+    padding-block: 4.5rem;
+  }
+  @media (min-width: 1024px) and (min-height: 660px) {
+    html.motion .scene {
+      height: 340vh;
+    }
+    html.motion .scene-stage {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      padding-block: 5rem 2rem;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  /* CONNECT's building stands on its own blue */
+  .building {
+    background: #0c2c8c;
+  }
+
+  /* the floor a ticket is on has its lights on */
+  .floor-light {
+    fill-opacity: 0.1;
+    transition: fill-opacity 0.6s;
+  }
+  [data-lit="true"] .floor-light {
+    fill-opacity: 0.5;
+  }
+
+  .show-in {
+    animation: show-label 0.45s var(--ease-out-soft) both;
+  }
+  .bubble {
+    animation: bubble 3.6s var(--ease-out-soft) both;
+  }
+  .spot svg {
+    transition: rotate 0.3s;
+  }
+  .spot:hover svg {
+    rotate: 90deg;
+  }
+  @keyframes bubble {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+    9%,
+    88% {
+      opacity: 1;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes show-label {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+
+  /* Case study flight. Large screens with motion: one dark, held view with
+     every screen hanging in 3D (sizes in vw, so nothing needs measuring).
+     Everywhere else: the stops in a list, each with its own close-up. */
+  .flight-world,
+  .flight-shade {
+    display: none;
+  }
+  .flight-text {
+    padding-block: 3.5rem 5rem;
+  }
+  .flight-stop + .flight-stop {
+    margin-top: 4.5rem;
+  }
+  .flight-close-up {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    margin-top: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 1024px) and (min-height: 660px) {
+    html.motion .flight {
+      height: calc(160vh + var(--stops) * 120vh);
+    }
+    html.motion .flight-view {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: clip;
+      perspective: 120vw;
+      perspective-origin: 66% 53%;
+    }
+    html.motion .flight-world {
+      display: block;
+      position: absolute;
+      left: 66%;
+      top: 53%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    html.motion .flight-screen {
+      position: absolute;
+      left: -50vw;
+      top: -31.25vw;
+      width: 100vw;
+      height: 62.5vw;
+      transform-style: preserve-3d;
+      outline: 1px solid rgb(255 255 255 / 0.16);
+      border-radius: 1vw;
+    }
+    html.motion .flight-lift {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 0.8vw;
+      opacity: 0;
+      box-shadow: 0 2vw 5vw rgb(0 0 0 / 0.55);
+    }
+    /* keeps the text readable while screens pass behind it */
+    html.motion .flight-shade {
+      display: block;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: linear-gradient(to right, var(--ground) 31%, transparent 47%);
+    }
+    html.motion .flight-text {
+      position: absolute;
+      inset: 0;
+      padding-block: 0;
+    }
+    html.motion .flight-stop {
+      position: absolute;
+      top: 50%;
+      margin: 0;
+      width: min(27vw, 25rem);
+      translate: 0 -50%;
+      opacity: 0;
+    }
+    html.motion .flight-close-up {
+      display: none;
+    }
+  }
+
+  /* the bar beside each step fills as that step plays */
+  .scene-step {
+    position: relative;
+    padding-left: 1.2rem;
+  }
+  .scene-step::before,
+  .scene-step::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: var(--accent);
+  }
+  .scene-step::before {
+    background: var(--line);
+  }
+  .scene-step::after {
+    transform: scaleY(var(--played, 0));
+    transform-origin: top;
+  }
+
+  /* a dividing line that can be drawn from left to right */
+  .rule {
+    position: relative;
+  }
+  .rule::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--line);
+    transform: scaleX(var(--drawn, 1));
+    transform-origin: left;
+  }
+
+  /* values that replace each other in place; only the last shows at rest */
+  .swap {
+    display: inline-grid;
+    overflow: clip;
+  }
+  .swap > * {
+    grid-area: 1 / 1;
+  }
+  .swap > :not(:last-child) {
+    opacity: 0;
+  }
+
+  /* The photo is not cut out: the opening section takes the colour of its
+     studio backdrop, and the photo fades into it on the open sides. */
+  .hero,
+  .dark-room,
+  html:has(#contact) .site-footer,
+  html:has(.hero) .site-header[data-over-hero] {
+    --ground: #161618;
+    --fg: #f4f5f7;
+    --muted: #b3b7bf;
+    --line: #3b3d43;
+    --accent: #f4f5f7;
+    --on-accent: #161618;
+    color: var(--fg);
+  }
+  .hero,
+  .dark-room,
+  html:has(#contact) .site-footer {
+    background: var(--ground);
+  }
+  /* the hero already says the name; the header takes over once it is gone */
+  .brand {
+    transition: opacity 0.3s;
+  }
+  html:has(.hero) .site-header[data-over-hero]:not(:has([aria-expanded="true"])) .brand:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .portrait-fade {
+    mask: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.5) 7%, #000 16%);
+  }
+  @media (min-width: 640px) {
+    .portrait-fade {
+      mask: linear-gradient(to right, transparent, rgb(0 0 0 / 0.08) 5%, rgb(0 0 0 / 0.3) 11%, rgb(0 0 0 / 0.7) 19%, rgb(0 0 0 / 0.92) 25%, #000 32%);
+    }
+  }
+
+  /* cards inside the scenes: the bill, the ticket, messages */
+  .slip {
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
   }
 }
 
-/* Hero entrance: hidden only when JS + motion are available.
+/* Hero entrance: hidden only when JS and motion are available.
    The fallback animation guarantees visibility if scripts fail. */
 @keyframes reveal-fallback {
   to {
     opacity: 1;
-    transform: none;
-    clip-path: none;
   }
 }
 html.motion [data-hero] {
@@ -118,6 +360,55 @@ html.motion.motion-ready [data-hero] {
   animation: none;
 }
 
+/* Sheets stack: each one slides over the last, which sinks back slowly.
+   Scroll-driven CSS runs off the main thread, so it cannot stutter.
+   Browsers without it simply scroll. */
+@keyframes sink {
+  to {
+    transform: translateY(38vh);
+  }
+}
+@keyframes sink-back {
+  to {
+    transform: translateY(38vh);
+    opacity: 0.25;
+  }
+}
+.scene,
+.over {
+  position: relative;
+  z-index: 1;
+}
+/* pieces wait off to the side; clip (not hidden) keeps sticky working */
+.scene {
+  overflow-x: clip;
+  border-top: 1px solid var(--line);
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+    html.motion .hero {
+      view-timeline-name: --sheet;
+      animation: sink linear both;
+      animation-timeline: --sheet;
+      animation-range: exit 0% exit 100%;
+    }
+    html.motion .scene {
+      view-timeline-name: --sheet;
+    }
+    html.motion .scene-stage > .shell {
+      animation: sink-back linear both;
+      animation-timeline: --sheet;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+/* Project picture growing into its case study */
+::view-transition-group(.morph) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -125,4 +416,173 @@ html.motion.motion-ready [data-hero] {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Client sites (Experience): the page travels up its window and back. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-travel {
+    animation: site-travel 26s cubic-bezier(0.45, 0, 0.55, 1) 0.8s infinite alternate;
+  }
+  .site-window:hover .site-travel {
+    animation-play-state: paused;
+  }
+  @keyframes site-travel {
+    /* the window is 11/16 as tall as it is wide */
+    to {
+      transform: translateY(calc(-100% + 100cqw * 11 / 16));
+    }
+  }
+}
+.site-window {
+  container-type: inline-size;
+}
+
+/* Contact: a white letter on the dark closing section. It folds away into
+   its envelope once the visitor's email opens. */
+.letter {
+  --ground: #ffffff;
+  --fg: #15181e;
+  --muted: #555c68;
+  --line: #c9ced6;
+  --panel: #f5f6f8;
+  --accent: #1d4fc4;
+  --on-accent: #ffffff;
+  background: var(--ground);
+  color: var(--fg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter-paper,
+  .letter-sent {
+    transition:
+      translate 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+      scale 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.45s ease;
+  }
+  .letter-flap {
+    transform-origin: 50% 13px;
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.45s;
+  }
+  .letter-sent[inert] .letter-flap {
+    transform: scaleY(-0.2);
+  }
+  .letter-swap {
+    animation: letter-swap 0.4s var(--ease-out-soft);
+  }
+  @keyframes letter-swap {
+    from {
+      transform: translateY(0.5em);
+      opacity: 0;
+    }
+  }
+}
+
+/* Hero: the name as one block (Name.tsx). */
+.hero-name {
+  font-size: min(18.5vw, 7rem);
+}
+@media (min-width: 640px) {
+  .hero-name {
+    font-size: 9.4vw;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-name {
+    font-size: min(9vw, 18svh, 10.5rem);
+  }
+}
+
+/* Ratings: dark like the opening, with a blue light enough to read on it. */
+.dark-room.dark-chart {
+  --accent: #86a8ff;
+}
+
+/* Voice billing: words on their way to the bill, and what a command adds. */
+.voice-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  color: #86a8ff;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.voice-paper {
+  --ground: #ffffff;
+  --fg: #15181e;
+  --muted: #555c68;
+  --line: #dfe2e7;
+  --panel: #f0f2f5;
+  --accent: #1d4fc4;
+  --on-accent: #ffffff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voice-in {
+    animation: letter-swap 0.5s var(--ease-out-soft);
+  }
+}
+
+/* "Projects": zooms in and turns into the first project's background. */
+.projects-title {
+  overflow-x: clip;
+}
+.projects-stage {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  padding-block: 6rem;
+  overflow: hidden;
+  background: var(--ground);
+}
+.projects-word {
+  position: relative;
+  color: #f5f6f8;
+  font-size: min(24vw, 20rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.projects-light {
+  position: absolute;
+  bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .projects-title {
+    height: 260svh;
+  }
+  html.motion .projects-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 0;
+  }
+  html.motion .projects-light {
+    top: 95svh;
+    bottom: auto;
+  }
+  /* the first project rises while the title is still turning into its colour;
+     its top is see-through, so no edge shows */
+  html.motion .projects-title + .scene {
+    margin-top: -72svh;
+    background: linear-gradient(transparent 20svh, var(--panel) 20svh);
+  }
+}
+.projects-title + .scene {
+  border-top: 0;
+}
+/* a project without a scroll story is as tall as what is in it */
+html.motion .scene.scene-still {
+  height: auto;
+}
+html.motion .scene-still .scene-stage {
+  position: static;
+  min-height: 0;
+  padding-block: 7rem;
 }

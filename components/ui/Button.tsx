@@ -6,26 +6,18 @@ type Props = {
   children: ReactNode;
   variant?: "solid" | "outline";
   external?: boolean;
-  download?: boolean;
 };
 
 const styles = {
-  solid:
-    "bg-accent text-ink hover:bg-paper border border-accent hover:border-paper",
-  outline:
-    "border border-line text-paper hover:border-accent hover:text-accent",
+  solid: "bg-accent text-on-accent border-accent hover:opacity-85",
+  outline: "border-line bg-ground text-fg hover:border-fg",
 };
 
-export function Button({ href, children, variant = "outline", external, download }: Props) {
-  const cls = `group inline-flex h-11 items-center gap-2.5 px-5 text-sm transition-colors duration-300 ${styles[variant]}`;
-  if (external || download) {
+export function Button({ href, children, variant = "outline", external }: Props) {
+  const cls = `inline-flex h-12 items-center gap-2.5 rounded-lg border px-5 text-base font-medium transition duration-200 ${styles[variant]}`;
+  if (external || href.startsWith("mailto:")) {
     return (
-      <a
-        href={href}
-        className={cls}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        {...(download ? { download: true } : {})}
-      >
+      <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {children}
         {external && <span className="sr-only"> (opens in a new tab)</span>}
       </a>

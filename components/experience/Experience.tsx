@@ -1,63 +1,69 @@
-import { experience } from "@/lib/experience";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import type { ComponentType } from "react";
+import { experience, type Experience as Job } from "@/lib/experience";
+import { ClientSites, CountUp, FindTheBug, TestRun } from "./pictures";
+
+/** The working picture beside each job. A job without one is text only. */
+const pictures: Record<string, ComponentType> = {
+  "Mage Data": TestRun,
+  Belvo: FindTheBug,
+};
+
+function Row({ job, flipped }: { job: Job; flipped: boolean }) {
+  const Picture = pictures[job.org];
+  return (
+    <li className="rule grid items-center gap-x-20 gap-y-9 py-14 md:py-20 lg:grid-cols-12" data-rule>
+      <div className={`lg:col-span-5 ${flipped ? "lg:order-2" : ""}`} data-lift>
+        {job.current && (
+          <p className="mb-3 flex items-center gap-2 font-medium text-accent">
+            <span className="size-2 rounded-full bg-accent" aria-hidden />
+            {job.period}
+          </p>
+        )}
+        <h3 className="display text-4xl md:text-5xl">{job.org}</h3>
+        {job.orgNote && <p className="mt-1.5 text-muted">{job.orgNote}</p>}
+        <p className="mt-3 text-xl font-medium leading-snug">{job.role}</p>
+        {!job.current && job.period && <p className="text-muted">{job.period}</p>}
+        <p className="mt-5 max-w-[32rem] text-lg leading-normal text-muted">{job.summary}</p>
+
+        {job.current && (
+          <dl className="mt-6 max-w-[32rem] space-y-4">
+            {job.current.map((c) => (
+              <div key={c.title}>
+                <dt className="text-lg font-semibold">{c.title}</dt>
+                <dd className="text-muted">{c.body}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {job.figure && (
+          <p className="mt-7">
+            <span className="display block text-5xl tabular-nums md:text-6xl"><CountUp to={job.figure.value} /></span>
+            <span className="mt-1.5 block text-muted">{job.figure.label}</span>
+          </p>
+        )}
+        {job.tags && (
+          <ul className="mt-7 flex flex-wrap gap-2 text-[0.9375rem]">
+            {job.tags.map((t) => <li key={t} className="rounded-md border border-line px-2.5 py-1">{t}</li>)}
+          </ul>
+        )}
+      </div>
+      {(Picture || job.sites) && (
+        <div className="min-w-0 lg:col-span-7" data-lift>
+          {job.sites ? <ClientSites sites={job.sites} /> : Picture && <Picture />}
+        </div>
+      )}
+    </li>
+  );
+}
 
 export function Experience() {
   return (
-    <section aria-labelledby="experience-title" id="experience" className="shell py-24 md:py-36">
-      <SectionHeader
-        index="03"
-        label="Experience"
-        id="experience-title"
-        title={
-          <>
-            Where I&apos;ve <span className="italic text-accent">worked.</span>
-          </>
-        }
-      />
-
-      <div className="relative mt-16 grid grid-cols-12 gap-x-6 md:mt-24">
-        <ol className="relative col-span-12 md:col-span-9 md:col-start-4" data-timeline>
-          {/* timeline rail: static line + a drawn line on top */}
-          <span className="absolute bottom-2 left-[3px] top-2 w-px bg-line-soft" aria-hidden />
-          <span
-            className="absolute bottom-2 left-[3px] top-2 w-px origin-top bg-accent"
-            aria-hidden
-            data-timeline-line
-          />
-          {experience.map((e) => (
-            <li key={e.org} className="relative pb-16 pl-10 last:pb-0 md:pl-14" data-timeline-item>
-              <span
-                className={`absolute left-0 top-2 h-[7px] w-[7px] border ${
-                  e.current ? "border-accent bg-accent" : "border-muted bg-ink"
-                }`}
-                aria-hidden
-              />
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-2xl text-paper md:text-3xl">
-                  {e.org}
-                  {e.orgNote && <span className="ml-3 align-middle font-mono text-[11px] text-faint">{e.orgNote}</span>}
-                </h3>
-                {e.period && <p className="label shrink-0">{e.period}</p>}
-              </div>
-              <p className="mt-2 text-sm text-paper/80">{e.role}</p>
-              <p className="mt-5 max-w-2xl leading-relaxed text-muted">{e.summary}</p>
-              <ul className="mt-4 max-w-2xl space-y-2 text-muted">
-                {e.points.map((pt) => (
-                  <li key={pt} className="flex gap-3">
-                    <span className="mt-[0.7em] h-px w-3 shrink-0 bg-faint" aria-hidden />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Areas">
-                {e.tags.map((t) => (
-                  <li key={t} className="border border-line-soft px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-faint">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
+    <section aria-labelledby="experience-title" id="experience" className="over bg-ground">
+      <div className="shell pb-6 pt-20 md:pb-10 md:pt-28">
+        <h2 id="experience-title" className="display text-4xl md:text-5xl" data-rise>Experience</h2>
+        <p className="mt-4 max-w-[36rem] text-lg text-muted">What I did in each place, in a form you can try.</p>
+        <ol className="mt-10 md:mt-12">
+          {experience.map((e, i) => <Row key={e.org} job={e} flipped={i % 2 === 1} />)}
         </ol>
       </div>
     </section>

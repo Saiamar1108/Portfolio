@@ -23,11 +23,19 @@ export const site = {
   url,
   description:
     "Sai Amar Chaitanya is an AI & software engineer from Hyderabad building full-stack applications and AI-powered products.",
+  /** What the owner does, in one sentence. Shown in the link preview. */
   intro:
-    "Building intelligent products and engineering meaningful digital experiences.",
+    "I build full-stack web apps that replace paperwork, from a shop's billing to a university's grievances.",
 
-  /** Short factual status line shown in the hero. Set to null to hide. */
-  status: "Software Developer Student Intern at Mage Data" as string | null,
+  /** The short version under the name in the hero. */
+  tagline: "I build web apps that replace paperwork, and AI that shows its sources.",
+
+  /** Three short facts under the hero text. */
+  facts: [
+    { label: "Working at", value: "Mage Data, as a software developer student intern" },
+    { label: "Studying", value: "B.Tech in Artificial Intelligence, Hyderabad" },
+    { label: "Finalist", value: "Adobe University Hackathon 2026, with ShopPilot" },
+  ],
 
   links: {
     github: "https://github.com/Saiamar1108",
