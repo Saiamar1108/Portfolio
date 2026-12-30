@@ -176,6 +176,20 @@
     }
   }
 
+  /* ShopPilot's 3D shop keeps clear of the text beside it */
+  @media (min-width: 1024px) {
+    .shop-stage {
+      left: calc(max(0px, 50vw - 44rem) + 28rem);
+      mask: linear-gradient(to right, transparent, #000 5%);
+    }
+  }
+
+  /* Dark screens need a light stage to stand out */
+  .light-stage {
+    --ground: #e3e5ea;
+    background: var(--ground);
+  }
+
   /* Case study flight. Large screens with motion: one dark, held view with
      every screen hanging in 3D (sizes in vw, so nothing needs measuring).
      Everywhere else: the stops in a list, each with its own close-up. */
@@ -241,7 +255,7 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      background: linear-gradient(to right, var(--ground) 31%, transparent 47%);
+      background: linear-gradient(to right, var(--ground) 30%, transparent 42%);
     }
     html.motion .flight-text {
       position: absolute;

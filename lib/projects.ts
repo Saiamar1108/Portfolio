@@ -28,6 +28,8 @@ export type Project = {
   links: { live: string | null; repo: string | null };
   /** Real product screens, showing demo data only. */
   screenshot?: Screenshot;
+  /** its screens are dark, so they stand on a light stage */
+  darkScreens?: boolean;
   /** what the screens show, when it is not demo data */
   caption?: string;
   /** the two screens standing behind the main one on the case study's stage */
@@ -44,26 +46,32 @@ export type Project = {
 
 // Demo data only: a sample shop, and made-up students and staff.
 const shopOverview: Screenshot = {
-  src: "/images/projects/shoppilot-home.webp",
-  alt: "ShopPilot overview for a demo shop: revenue collected, amount to collect, total revenue, profit, 265 orders, 99 active customers and 3 low stock items.",
+  src: "/images/projects/shoppilot-overview-v2.webp",
+  alt: "ShopPilot overview for a demo shop: ₹8,864 collected today and ₹6,702 still to collect, who owes the shop, payments today and what is running low.",
   width: 2880,
   height: 1800,
 };
-const shopVoice: Screenshot = {
-  src: "/images/projects/shoppilot-voice.webp",
-  alt: "ShopPilot billing page after a spoken bill. It heard “Meera Reddy bought 3 tata iodized salt and 2 fortune sunflower oil and 1 amul butter”, chose the customer and filled in an invoice for ₹744.",
+const shopBilling: Screenshot = {
+  src: "/images/projects/shoppilot-billing-v2.webp",
+  alt: "ShopPilot billing after the order “Rahul, do atta, ek namak, paanch Maggi”. The bill for Rahul Kumar has two atta, one salt and five Maggi, and comes to ₹1,268.",
+  width: 2880,
+  height: 1800,
+};
+const shopPayment: Screenshot = {
+  src: "/images/projects/shoppilot-payment-v2.webp",
+  alt: "ShopPilot after the bill is made: Rahul Kumar pays ₹1,268, with a UPI QR code, a cash option, and buttons for WhatsApp and PDF.",
   width: 2880,
   height: 1800,
 };
 const shopInventory: Screenshot = {
-  src: "/images/projects/shoppilot-stock.webp",
-  alt: "ShopPilot inventory page: 55 products, a warning that 3 are running low, and a table with stock, cost price and selling price.",
+  src: "/images/projects/shoppilot-inventory-v2.webp",
+  alt: "ShopPilot inventory sorted by what runs out first: four low products, about how many days each will last, and buttons to reorder.",
   width: 2880,
   height: 1800,
 };
-const shopAssistant: Screenshot = {
-  src: "/images/projects/shoppilot-assistant.webp",
-  alt: "ShopPilot assistant: asked which products to reorder, it answers that 3 items are low and that Tata Iodized Salt is the most urgent with 9 units left.",
+const shopAsk: Screenshot = {
+  src: "/images/projects/shoppilot-ask-v2.webp",
+  alt: "ShopPilot assistant asked “Who owes me money?”. It answers that 4 customers owe ₹6,702 and lists each one with a Remind button.",
   width: 2880,
   height: 1800,
 };
@@ -126,13 +134,13 @@ export const projects: Project[] = [
     title: "AI-Powered Retail Management Platform",
     kind: "Full-stack product",
     summary:
-      "A shop's billing done by voice: say the customer, the items and the quantities, then “generate invoice” and “send invoice”. Around it sit inventory, purchase orders, suppliers, customers and an assistant that answers from the shop's own data.",
-    short: "Billing by voice for small shops. Say who bought what, and the invoice is done.",
+      "Billing by voice for small shops. The shopkeeper says the order in English, Hindi or a mix, and the bill is ready. The customer pays by UPI or cash, their copy goes to WhatsApp, and stock, dues and reorders stay up to date by themselves.",
+    short: "Say the order, and the bill is ready. Billing, stock and dues for small shops.",
     steps: [
-      { title: "Say who bought what", body: "One sentence fills in the customer, the items and how many." },
-      { title: "“Generate invoice”", body: "The bill is made, and the stock drops with it." },
-      { title: "“Send invoice”", body: "WhatsApp opens with the message written." },
-      { title: "Then ask about the shop", body: "The assistant answers from the shop's records." },
+      { title: "Say the order", body: "In English, Hindi or a mix. It finds the customer, the items and how many." },
+      { title: "Take the payment", body: "A UPI code for the exact amount, or cash." },
+      { title: "Send the bill", body: "WhatsApp opens with it already written." },
+      { title: "Let the shop keep count", body: "Stock drops, dues add up, and it says what to reorder." },
     ],
     highlight: "Finalist, Adobe University Hackathon 2026",
     stack: [
@@ -140,52 +148,54 @@ export const projects: Project[] = [
       "TypeScript",
       "TanStack Start",
       "Tailwind CSS",
+      "Framer Motion",
       "Node.js",
       "Express",
       "MongoDB",
       "Mongoose",
       "JWT",
-      "Recharts",
       "jsPDF",
     ],
     links: { live: "https://shop-pilot-core.vercel.app/", repo: null },
     screenshot: shopOverview,
-    behind: [shopVoice, shopAssistant],
+    behind: [shopBilling, shopAsk],
+    darkScreens: true,
     tour: [
       {
-        title: "One spoken sentence, one finished bill",
-        body: "“Meera Reddy bought 3 tata iodized salt and 2 fortune sunflower oil and 1 amul butter.” It finds the customer, the products and the prices. “Generate invoice” and “send invoice” do the rest.",
-        screen: shopVoice,
-        lift: [{ x: 22.8, y: 29, w: 42, h: 11.5 }, { x: 68.1, y: 18.3, w: 29.7, h: 57.8 }],
+        title: "“Do atta, ek namak, paanch Maggi”",
+        body: "Say it for Rahul and every item finds its own line, with the right price and quantity. If two products fit what was said, it asks instead of guessing.",
+        screen: shopBilling,
+        lift: [{ x: 71.1, y: 7.2, w: 28.9, h: 26.6 }],
       },
       {
-        title: "Trouble shows up first",
-        body: "Low, out of stock and expiring items are counted at the top, and a warning appears before the shelf is empty.",
+        title: "Paid before the next customer",
+        body: "A QR code for the exact amount works with any UPI app. Cash is one tap, and so is “they will pay later”, which adds it to what that customer owes.",
+        screen: shopPayment,
+        lift: [{ x: 71.1, y: 8, w: 28.9, h: 50 }],
+      },
+      {
+        title: "What runs out first, first",
+        body: "Low stock is sorted by how many days it will last, worked out from recent sales. One button reorders everything that isn't already on its way.",
         screen: shopInventory,
-        lift: [{ x: 36.7, y: 18.3, w: 14.4, h: 29.5 }, { x: 21.1, y: 50.5, w: 76.7, h: 6.1 }],
+        lift: [{ x: 18.3, y: 31.1, w: 50.6, h: 28.4 }],
       },
       {
-        title: "Every product knows what it earns",
-        body: "Cost price sits next to selling price, so profit comes from real numbers instead of a guess.",
-        screen: shopInventory,
-        lift: [{ x: 62.3, y: 67.8, w: 25, h: 31.5 }],
-      },
-      {
-        title: "Ask it like you would ask a person",
-        body: "The assistant reads the shop's own stock and payments, then says what to reorder and who still has to pay.",
-        screen: shopAssistant,
-        lift: [{ x: 22, y: 35, w: 54.7, h: 23.5 }],
+        title: "Ask who owes you money",
+        body: "Everyday questions are answered from the shop's own bills, so the figures are exact. Each name comes with a reminder ready to send.",
+        screen: shopAsk,
+        lift: [{ x: 33.3, y: 16, w: 50, h: 31 }],
       },
     ],
     problem: [
-      "Many small retailers in India still run billing, stock and customer credit on paper or in disconnected tools. They find out about low stock when a shelf is empty and about overdue payments when they go through a notebook.",
-      "ShopPilot puts those day-to-day operations in one place and makes the data usable: a shopkeeper should be able to ask a question about their business and get an answer that comes from their own records.",
+      "Many small shops in India still bill on paper and keep dues in a notebook. They find out about low stock when a shelf is empty, and typing a bill into an app is too slow with a customer waiting.",
+      "ShopPilot starts from what already happens at the counter: someone says what they want. That one sentence makes the bill, and the bill keeps the rest of the shop up to date.",
     ],
     built: [
-      "A React and TanStack Start frontend with dedicated workspaces for the dashboard, billing, invoices, inventory, purchase orders, suppliers, customers, analytics and settings.",
-      "An Express and MongoDB backend organised into routes, controllers, services and models: products, invoices, purchase orders, suppliers, customers, shops, users, notifications and settings.",
-      "Voice billing: a parser that turns one spoken sentence into a customer, products and quantities, and understands commands such as “generate invoice”, “send invoice”, “mark paid” and “next customer”.",
-      "An assistant that first classifies what the user is asking, then answers from the shop's analytics, with an LLM (Groq or an OpenAI-compatible provider) used for language rather than as the source of numbers.",
+      "A voice parser for how people order at a counter. It understands English and Hindi numbers and product names, “atta two” as well as “two atta”, pack sizes, and commands such as “generate bill”, “mark paid” and “send bill”.",
+      "A React and TanStack Start app with screens for the day's overview, billing, invoices, customers, inventory, purchase orders, suppliers, analytics, an assistant and settings.",
+      "An Express and MongoDB backend with 12 route groups, where every record belongs to one shop.",
+      "An assistant that answers common questions from the shop's own figures and passes anything else to a language model along with the shop's data.",
+      "162 automated tests, covering billing, stock, payments, sign-in and the voice parser.",
     ],
     architecture: {
       caption: "Request path from the browser to the data layer",
@@ -193,70 +203,70 @@ export const projects: Project[] = [
         {
           label: "Client",
           nodes: [
-            { title: "React 19 + TanStack Start", detail: "File-based routes per workspace" },
-            { title: "Voice input", detail: "Browser speech recognition" },
-            { title: "PDF + share", detail: "jsPDF invoices, WhatsApp share links" },
+            { title: "React 19 + TanStack Start", detail: "One screen per job in the shop" },
+            { title: "Voice order", detail: "Browser speech, then the parser" },
+            { title: "Pay and share", detail: "UPI QR code, WhatsApp, PDF" },
           ],
         },
         {
           label: "API",
           nodes: [
-            { title: "Express", detail: "13 route groups" },
-            { title: "Auth", detail: "JWT access + refresh tokens, audit log" },
-            { title: "Hardening", detail: "Rate limiting, input sanitisation" },
+            { title: "Express", detail: "12 route groups" },
+            { title: "Sign-in", detail: "JWT access and refresh tokens, PIN lock" },
+            { title: "Protection", detail: "Limited sign-in attempts, cleaned input" },
           ],
         },
         {
-          label: "Services",
+          label: "Rules",
           nodes: [
-            { title: "Billing + invoices", detail: "Reminders, financial summary" },
-            { title: "Inventory intelligence", detail: "Low-stock signals, purchase orders" },
-            { title: "Assistant", detail: "Intent detection → analytics → LLM" },
+            { title: "Billing", detail: "Stock reserved first, no double bills" },
+            { title: "Dues and reorders", detail: "Part payments, reminders, orders" },
+            { title: "Assistant", detail: "Shop figures first, then a language model" },
           ],
         },
         {
           label: "Data",
-          nodes: [{ title: "MongoDB", detail: "Mongoose models for shop, stock, sales and people" }],
+          nodes: [{ title: "MongoDB", detail: "Bills, stock, customers, suppliers and orders, per shop" }],
         },
       ],
     },
     decisions: [
       {
-        title: "Only add what the voice parser is sure of",
-        body: "Speech is messy, so every product heard gets a score for how well it matches the shop's list. A clear match goes on the bill, a likely one is offered as a choice, and anything weaker is asked about instead of guessed.",
+        title: "Ask, don't guess",
+        body: "Every product heard gets a score for how well it matches the shop's list. A clear match goes on the bill. If several fit, or a name was misheard, the shopkeeper picks.",
       },
       {
-        title: "Ground the assistant in the shop's own data",
-        body: "Questions go through intent detection first and are answered from computed analytics. The language model phrases the answer; it is not trusted to produce figures on its own.",
+        title: "Never bill twice",
+        body: "Each bill carries its own request number. If the connection drops and the shopkeeper taps again, the server returns the bill it already made instead of a second one.",
       },
       {
-        title: "Provider-agnostic LLM configuration",
-        body: "The assistant resolves its provider from environment configuration (Groq, or an OpenAI-compatible endpoint), so the model can change without touching application code.",
+        title: "Reserve the stock before saving the bill",
+        body: "Stock is taken first and given back if the bill fails, so two counters can't both sell the last packet.",
+      },
+      {
+        title: "Exact answers without a language model",
+        body: "“Who owes me money?” and “What should I reorder?” are worked out from the bills on the device. Only other questions go to a model.",
       },
       {
         title: "Use what shopkeepers already use",
-        body: "Invoices and purchase orders are shared through WhatsApp links rather than a paid messaging integration, which keeps the product free to run for a small shop.",
-      },
-      {
-        title: "Treat auth as a product feature",
-        body: "Refresh tokens, an authentication audit log, rate limiting and request sanitisation were built in from the start, because the app holds a business's financial records.",
+        body: "Bills and reminders open in WhatsApp, already written, and payments go through any UPI app. There is no paid messaging or payment service to set up.",
       },
     ],
     features: [
-      "Billing by voice: customer, items and quantities in one sentence",
-      "Voice commands to generate, send, download and mark invoices paid",
-      "PDF invoices, shared through WhatsApp",
-      "Inventory tracking with low-stock signals",
-      "Purchase orders and supplier management",
-      "Customer records and pending-payment tracking",
-      "Sales analytics dashboards",
-      "AI assistant that also takes questions by voice",
-      "Notifications and invoice reminders",
-      "Onboarding with a demo workspace",
+      "Billing by voice or typing, in English, Hindi or both",
+      "UPI QR codes for the exact amount, cash and pay later",
+      "Bills shared on WhatsApp or as a PDF",
+      "Stock sorted by how many days it will last",
+      "Purchase orders grouped by supplier",
+      "Customer dues, part payments and reminders",
+      "Sales and profit reports",
+      "An assistant that takes questions by voice too",
+      "PIN lock, and spreadsheet export of the shop's records",
+      "A demo shop anyone can open",
     ],
     limitations: [
-      "No UPI payment integration yet.",
-      "No GST report generation yet.",
+      "UPI payments are marked as paid by hand; the app can't see the bank.",
+      "Prices include GST, but there are no GST reports yet.",
       "Built for a single store; multi-store support is future work.",
       "Demand forecasting is planned, not implemented.",
     ],

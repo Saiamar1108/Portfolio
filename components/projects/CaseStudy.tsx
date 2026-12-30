@@ -5,6 +5,7 @@ import { getProject, projects } from "@/lib/projects";
 import { site } from "@/lib/config";
 import { Stage } from "@/components/projects/Stage";
 import { Tour } from "@/components/projects/Tour";
+import { Shop } from "@/components/shop/Shop";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
 import { Button } from "@/components/ui/Button";
 import { Motion } from "@/components/motion/Motion";
@@ -82,6 +83,9 @@ export function CaseStudy({ slug }: { slug: string }) {
       </div>
 
       <Stage project={p} />
+      {p.slug === "shoppilot" && (
+        <section className="dark-room" aria-label="ShopPilot in a small shop"><Shop /></section>
+      )}
       <Tour project={p} />
 
       <div className="shell pb-20 md:pb-28">

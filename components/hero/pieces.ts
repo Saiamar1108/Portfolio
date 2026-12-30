@@ -29,7 +29,7 @@ type Piece = {
 type Scrap = { text: string; fx: number; fy: number; hx: number; hy: number; wait: number; seed: number };
 
 // what the pieces came from: a bill, a ticket, an answer with its source
-const SCRAPS = ["₹744", "3 × toor dal", "INV-2026-0042", "stock 9", "CON-2026-0042", "Escalated", "Resolved", "to the HOD", "Source 1", "Supported", "25 documents", "2 × salt", "Open", "154 passages", "Paid", "Source 2"];
+const SCRAPS = ["₹1,268", "2 × atta", "FM-2026-0256", "6 left", "CON-2026-0042", "Escalated", "Resolved", "to the HOD", "Source 1", "Supported", "25 documents", "2 × salt", "Open", "154 passages", "Paid", "Source 2"];
 const LIGHT = "#f4f5f7";
 const BLUE = "#86a8ff";
 const GATHER = 1.15; // seconds one piece takes to get home

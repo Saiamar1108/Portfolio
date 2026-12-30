@@ -11,7 +11,7 @@ import type { Project } from "@/lib/projects";
 export function Stage({ project: p }: { project: Project }) {
   if (!p.screenshot) return null;
   return (
-    <figure className="mt-14 overflow-clip bg-[#161618] md:mt-20" data-stage>
+    <figure className={`mt-14 overflow-clip md:mt-20 ${p.darkScreens ? "light-stage" : "dark-room"}`} data-stage>
       <div className="shell py-10 md:py-20">
         <div className="relative [perspective:1600px]">
           {p.behind?.map((s, i) => (
@@ -21,8 +21,8 @@ export function Stage({ project: p }: { project: Project }) {
               data-stage-side
               aria-hidden
             >
-              <div className="absolute inset-0 z-10 rounded-lg bg-[#161618]/35" />
-              <Image src={s.src} alt="" width={s.width} height={s.height} sizes="46vw" className="h-auto w-full rounded-lg" />
+              <div className="absolute inset-0 z-10 rounded-lg bg-ground/35" />
+              <Image src={s.src} alt="" width={s.width} height={s.height} sizes="46vw" className="h-auto w-full rounded-lg ring-1 ring-white/20" />
             </div>
           ))}
           <div className="relative mx-auto lg:w-[64%]" data-stage-main>
@@ -39,7 +39,7 @@ export function Stage({ project: p }: { project: Project }) {
             </ViewTransition>
           </div>
         </div>
-        <figcaption className="mt-6 text-center text-[0.9375rem] text-[#b3b7bf] md:mt-10">
+        <figcaption className="mt-6 text-center text-[0.9375rem] text-muted md:mt-10">
           {p.caption ?? "The real product, filled with demo data"}
         </figcaption>
       </div>

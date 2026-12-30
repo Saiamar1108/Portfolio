@@ -60,7 +60,7 @@ export function answers(ratings: { codechef: number; codeforces: number; best: b
       id: "shoppilot",
       question: "What is ShopPilot?",
       words: /shop|voice|billing|invoice/,
-      text: "Billing by voice for small shops. Say who bought what, and the invoice is done.",
+      text: "Billing by voice for small shops. Say the order in English or Hindi, and the bill is ready.",
       sources: [{ label: "ShopPilot", href: "/#shoppilot-title" }],
     },
     {

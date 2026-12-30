@@ -37,7 +37,7 @@ export function Tour({ project: p }: { project: Project }) {
   return (
     <section
       aria-labelledby="tour-title"
-      className="flight dark-room"
+      className={`flight ${p.darkScreens ? "light-stage" : "dark-room"}`}
       style={{ "--stops": p.tour.length } as React.CSSProperties}
       data-flight={JSON.stringify(path)}
     >
@@ -46,14 +46,14 @@ export function Tour({ project: p }: { project: Project }) {
         <div className="flight-world" data-flight-world>
           {screens.map((s, i) => (
             <div key={s.src} className="flight-screen" data-flight-screen>
-              <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 1024px) 100vw, 1px" className="size-full rounded-[1vw]" />
-              <div className="absolute inset-0 rounded-[1vw] bg-black opacity-0" data-flight-dim />
+              <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(min-width: 1024px) 100vw, 1px" className="size-full rounded-[1vw] ring-1 ring-white/15" />
+              <div className={`absolute inset-0 rounded-[1vw] opacity-0 ${p.darkScreens ? "bg-ground" : "bg-black"}`} data-flight-dim />
               {p.tour!.map((t, k) =>
                 path[k].screen === i
                   ? t.lift.map((a) => (
                       <div
                         key={`${k}-${a.x}-${a.y}`}
-                        className="flight-lift"
+                        className="flight-lift ring-1 ring-white/25"
                         style={{ left: `${a.x}%`, top: `${a.y}%`, width: `${a.w}%`, height: `${a.h}%` }}
                         data-flight-lift={k}
                         aria-hidden

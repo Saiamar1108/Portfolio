@@ -9,7 +9,7 @@ import { Wave } from "./Wave";
 type Said = { words: string[]; heard: number };
 const full = (text: string): Said => ({ words: wordsOf(text), heard: wordsOf(text).length });
 
-const EXAMPLE = ["Ramesh bought 3 toor dal and 2 salt", "Generate invoice", "Send invoice"];
+const EXAMPLE = ["Ramesh, do atta, ek namak, five Maggi", "Generate bill", "Mark paid", "Send bill"];
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 type Recognition = {
@@ -179,7 +179,7 @@ export function VoiceBill() {
     });
   });
 
-  const next = !bill.made && bill.customer && bill.lines.length ? "Generate invoice" : bill.made && !bill.sent ? "Send invoice" : null;
+  const next = !bill.made ? (bill.customer && bill.lines.length ? "Generate bill" : null) : !bill.paid ? "Mark paid" : !bill.sent ? "Send bill" : null;
   const low = bill.made ? bill.lines.find((l) => l.product.stock - l.qty <= 10) : undefined;
 
   return (
@@ -187,10 +187,10 @@ export function VoiceBill() {
       <div className="min-w-0 lg:self-end">
         <h3 className="display text-[2.75rem] md:text-6xl">Say it, and it&apos;s billed</h3>
         <p className="mt-4 max-w-[34rem] text-lg text-muted">
-          With ShopPilot, a shopkeeper says who bought what. “Generate invoice” makes the bill, and “send invoice” opens it in WhatsApp.
+          Say the order in English, Hindi or both, like here: two atta, one salt, five Maggi. Then “generate bill”, “mark paid” and “send bill” do the rest.
         </p>
 
-        <div className="mt-7 min-h-[8.5rem] space-y-1.5 text-[clamp(1.5rem,2.5vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.02em] lg:mt-8 lg:min-h-[10rem]" aria-live="off">
+        <div className="mt-7 min-h-[11rem] space-y-1.5 text-[clamp(1.5rem,2.5vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.02em] lg:mt-8 lg:min-h-[12.5rem]" aria-live="off">
           {said.length === 0 && <p className="text-muted">{state === "listening" ? "Listening. Say who bought what." : state === "idle" && problem ? "Say or type who bought what." : "\u00a0"}</p>}
           {said.map((s, u) => (
             <p key={u}>
@@ -235,14 +235,14 @@ export function VoiceBill() {
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
             aria-label="Type a bill instead of saying it"
-            placeholder="Or type: Meera bought 2 rice and 6 eggs"
+            placeholder="Or type: Meera, two rice, ek doodh"
             maxLength={120}
             className="h-12 min-w-0 grow rounded-lg border border-line bg-transparent px-4 outline-none transition-colors duration-200 placeholder:text-muted focus:border-fg"
           />
           <button type="submit" className="h-12 shrink-0 rounded-lg border border-line px-5 font-medium transition-colors duration-200 hover:border-fg">Add</button>
         </form>
         <p className="mt-3 min-h-[2.9rem] max-w-[34rem] text-[0.9375rem] leading-normal text-muted" aria-live="polite">
-          {problem || (state === "idle" && bill.note) || (canListen ? "Your browser does the listening, and this page saves nothing. " : "") + `Try Ramesh, Meera or Asha with ${"rice, sugar, oil, milk, eggs or onions"}.`}
+          {problem || (state === "idle" && bill.note) || (canListen ? "Your browser does the listening, and this page saves nothing. " : "") + `Try Ramesh, Meera or Asha with atta, rice, cheeni, doodh, chai or eggs.`}
         </p>
       </div>
 
@@ -250,7 +250,7 @@ export function VoiceBill() {
         <div className="rounded-2xl bg-ground p-5 tabular-nums text-fg sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <p className="text-xl font-semibold leading-tight">FreshMart Grocery<span className="block text-[0.9375rem] font-normal text-muted">A sample shop</span></p>
-            <p className={`rounded-full px-3 py-1 text-[0.9375rem] font-semibold transition-colors duration-500 ${bill.made ? "bg-accent text-on-accent" : "bg-panel text-muted"}`}>{bill.made ? "Invoice made" : "New bill"}</p>
+            <p className={`rounded-full px-3 py-1 text-[0.9375rem] font-semibold transition-colors duration-500 ${bill.made ? "bg-accent text-on-accent" : "bg-panel text-muted"}`}>{bill.paid ? "Paid" : bill.made ? "To pay" : "New bill"}</p>
           </div>
           <dl className="mt-5 grid grid-cols-2 gap-4 border-y border-line py-3">
             <div>
@@ -258,8 +258,8 @@ export function VoiceBill() {
               <dd className="min-h-6 font-semibold">{bill.customer && <span data-place="who">{bill.customer}</span>}</dd>
             </div>
             <div>
-              <dt className="text-[0.9375rem] text-muted">Invoice</dt>
-              <dd className="min-h-6 font-semibold">{bill.made && <span className="voice-in">INV-2026-0042</span>}</dd>
+              <dt className="text-[0.9375rem] text-muted">Bill</dt>
+              <dd className="min-h-6 font-semibold">{bill.made && <span className="voice-in">FM-2026-0256</span>}</dd>
             </div>
           </dl>
           <ul className="min-h-[6rem] py-3 sm:min-h-[8.25rem]">
@@ -272,7 +272,7 @@ export function VoiceBill() {
             ))}
           </ul>
           <p className="flex items-baseline justify-between border-t border-line pt-4 text-xl font-semibold">
-            <span>Subtotal</span>
+            <span>Total</span>
             <span className="text-3xl tracking-tight">{rupees(total)}</span>
           </p>
           <p className="mt-2 min-h-6 text-[0.9375rem] text-muted">
@@ -281,9 +281,9 @@ export function VoiceBill() {
         </div>
         <div className={`relative -mr-2 -mt-3 ml-8 rounded-2xl rounded-tr-sm bg-[#d9fdd3] p-4 leading-snug text-[#111b21] transition-[opacity,translate] duration-700 ease-out-soft sm:-mr-5 sm:ml-14 ${bill.sent ? "" : "pointer-events-none -translate-y-8 opacity-0"}`} aria-hidden={!bill.sent}>
           <p className="font-semibold">FreshMart Grocery</p>
-          <p>Invoice No: INV-2026-0042</p>
-          <p>Customer: {bill.customer}</p>
-          <p>Subtotal: {rupees(total)}</p>
+          <p>
+            Hello {bill.customer?.split(" ")[0]}, here is your bill FM-2026-0256. {rupees(total)}, {bill.paid ? "paid" : "to pay"}. Thank you!
+          </p>
           <p className="mt-1.5 text-sm text-[#4a5a55]">WhatsApp is open with this written, ready to send</p>
         </div>
       </div>
