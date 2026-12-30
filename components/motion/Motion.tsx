@@ -11,7 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
  * All choreography lives here, driven by data attributes, so sections stay
  * plain server components and look complete without JS.
  *
- *   data-hero*    one entrance on load: name, photo, the rest
+ *   data-hero*    one entrance on load: photo, the rest (the name
+ *                 gathers itself: components/hero/pieces.ts)
+ *   data-drift    the photo leans a little with the mouse
  *   data-projects*  the title zooms in and becomes the first project's page
  *   data-scene*   project stories played by scrolling (see scenes.tsx)
  *   data-draw*    architecture diagram drawn from browser to database
@@ -61,8 +63,10 @@ export function Motion() {
         const landings = held ? flights.map(fly) : [];
         if (!held) gsap.utils.toArray<HTMLElement>("[data-close-up]").forEach(zoomIn);
         const stopScroll = smoothScroll();
+        const stopDrift = drift();
         return () => {
           stopScroll();
+          stopDrift?.();
           landings.forEach((land) => land?.());
         };
       },
@@ -113,12 +117,26 @@ function smoothScroll() {
   };
 }
 
+/** The photo leans a few pixels away from the mouse. */
+function drift() {
+  const photo = document.querySelector<HTMLElement>("[data-drift]");
+  if (!photo || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  gsap.set(photo, { scale: 1.03 });
+  const x = gsap.quickTo(photo, "x", { duration: 1.4, ease: "power3.out" });
+  const y = gsap.quickTo(photo, "y", { duration: 1.4, ease: "power3.out" });
+  const lean = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse" || scrollY > innerHeight) return;
+    x((0.5 - e.clientX / innerWidth) * 16);
+    y((0.5 - e.clientY / innerHeight) * 10);
+  };
+  addEventListener("pointermove", lean, { passive: true });
+  return () => removeEventListener("pointermove", lean);
+}
+
 function enter(root: HTMLElement) {
-  const lines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
   const photo = document.querySelector<HTMLElement>("[data-hero-portrait]");
-  const rest = gsap.utils.toArray<HTMLElement>("[data-hero]").filter((el) => el !== photo && !lines.includes(el));
+  const rest = gsap.utils.toArray<HTMLElement>("[data-hero]").filter((el) => el !== photo);
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-  if (lines.length) tl.fromTo(lines, { opacity: 1, yPercent: 115 }, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.15);
   if (photo) {
     tl.fromTo(
       photo,
@@ -127,7 +145,7 @@ function enter(root: HTMLElement) {
       0.1,
     );
   }
-  if (rest.length) tl.fromTo(rest, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.09 }, photo ? 0.45 : 0.2);
+  if (rest.length) tl.fromTo(rest, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.09 }, photo ? 1.5 : 0.2); // after the name has gathered
   root.classList.add("motion-ready");
 }
 

@@ -23,11 +23,7 @@ export const site = {
   url,
   description:
     "Sai Amar Chaitanya is an AI & software engineer from Hyderabad building full-stack applications and AI-powered products.",
-  /** What the owner does, in one sentence. Shown in the link preview. */
-  intro:
-    "I build full-stack web apps that replace paperwork, from a shop's billing to a university's grievances.",
-
-  /** The short version under the name in the hero. */
+  /** What the owner does, in one sentence: under the name and in the link preview. */
   tagline: "I build web apps that replace paperwork, and AI that shows its sources.",
 
   /** Three short facts under the hero text. */

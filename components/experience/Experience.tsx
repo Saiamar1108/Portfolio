@@ -19,7 +19,7 @@ function Row({ job, flipped }: { job: Job; flipped: boolean }) {
             {job.period}
           </p>
         )}
-        <h3 className="display text-4xl md:text-5xl">{job.org}</h3>
+        <h3 className="display text-[2.75rem] md:text-6xl">{job.org}</h3>
         {job.orgNote && <p className="mt-1.5 text-muted">{job.orgNote}</p>}
         <p className="mt-3 text-xl font-medium leading-snug">{job.role}</p>
         {!job.current && job.period && <p className="text-muted">{job.period}</p>}
@@ -60,7 +60,7 @@ export function Experience() {
   return (
     <section aria-labelledby="experience-title" id="experience" className="over bg-ground">
       <div className="shell pb-6 pt-20 md:pb-10 md:pt-28">
-        <h2 id="experience-title" className="display text-4xl md:text-5xl" data-rise>Experience</h2>
+        <h2 id="experience-title" className="display text-[2.75rem] md:text-6xl" data-rise>Experience</h2>
         <p className="mt-4 max-w-[36rem] text-lg text-muted">What I did in each place, in a form you can try.</p>
         <ol className="mt-10 md:mt-12">
           {experience.map((e, i) => <Row key={e.org} job={e} flipped={i % 2 === 1} />)}

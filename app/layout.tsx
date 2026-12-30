@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin } from "next/font/google";
+import { Anek_Latin, Gloock } from "next/font/google";
 import { site, getLinks } from "@/lib/config";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "./globals.css";
 
-// One variable family, drawn in India. Only the name in the hero uses its widths.
-const anek = Anek_Latin({ variable: "--font-anek", subsets: ["latin"], axes: ["wdth"] });
+// Anek Latin for text and numbers, Gloock for the name and the large headings.
+const anek = Anek_Latin({ variable: "--font-anek", subsets: ["latin"] });
+const gloock = Gloock({ variable: "--font-gloock", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -57,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${anek.variable} antialiased`}
+      className={`${anek.variable} ${gloock.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />

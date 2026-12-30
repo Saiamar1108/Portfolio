@@ -12,7 +12,7 @@ export function Contact() {
     <section aria-labelledby="contact-title" id="contact" className="over dark-room">
       <div className="shell grid items-center gap-x-20 gap-y-12 py-20 md:py-28 lg:grid-cols-[5fr_7fr]">
         <div>
-          <h2 id="contact-title" className="display text-4xl md:text-5xl" data-rise>Hiring, or have something to build?</h2>
+          <h2 id="contact-title" className="display text-[2.75rem] md:text-6xl" data-rise>Hiring, or have something to build?</h2>
           <p className="mt-5 max-w-[32rem] text-lg text-muted">
             Finish this short letter. It opens in your own email, ready to send.
           </p>

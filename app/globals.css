@@ -78,12 +78,19 @@
     }
   }
 
-  /* One family: semibold and slightly tight for headings, normal for text. */
+  /* Large headings are Gloock, which has one weight; everything else is Anek.
+     Large numbers stay in Anek: Gloock has no rupee sign or even-width figures. */
   .display {
+    font-family: var(--font-gloock), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .display.tabular-nums {
+    font-family: var(--font-sans);
     font-weight: 600;
     letter-spacing: -0.03em;
-    line-height: 1.04;
-    text-wrap: balance;
   }
 
   .label {
@@ -481,18 +488,49 @@ html.motion.motion-ready [data-hero] {
   }
 }
 
-/* Hero: the name as one block (Name.tsx). */
+/* Hero: the name as one block (Name.tsx). Its letters wait for the pieces
+   that draw it, and come back by themselves if scripts fail. */
+html.motion .name-letters {
+  opacity: 0;
+  animation: reveal-fallback 0s 4s forwards;
+}
+html.motion .name-letters[data-cut] {
+  animation: none;
+}
+.ask-text {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+@media (min-width: 1024px) {
+  .ask-text {
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ask-word {
+    animation: ask-word 0.45s var(--ease-out-soft) both;
+    animation-delay: calc(var(--at) * 32ms);
+  }
+}
+@keyframes ask-word {
+  from {
+    opacity: 0;
+  }
+}
 .hero-name {
-  font-size: min(18.5vw, 7rem);
+  font-size: min(19.4vw, 7.4rem);
+  line-height: 0.98;
 }
 @media (min-width: 640px) {
   .hero-name {
-    font-size: 9.4vw;
+    font-size: 9.6vw;
   }
 }
 @media (min-width: 1024px) {
   .hero-name {
-    font-size: min(9vw, 18svh, 10.5rem);
+    font-size: min(9.4vw, 17.5svh, 10.5rem);
   }
 }
 

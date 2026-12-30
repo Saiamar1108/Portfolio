@@ -185,7 +185,7 @@ export function VoiceBill() {
   return (
     <div ref={root} className="relative grid gap-x-16 gap-y-6 lg:grid-cols-[7fr_5fr] lg:grid-rows-[1fr_auto]">
       <div className="min-w-0 lg:self-end">
-        <h3 className="display text-4xl md:text-5xl">Say it, and it&apos;s billed</h3>
+        <h3 className="display text-[2.75rem] md:text-6xl">Say it, and it&apos;s billed</h3>
         <p className="mt-4 max-w-[34rem] text-lg text-muted">
           With ShopPilot, a shopkeeper says who bought what. “Generate invoice” makes the bill, and “send invoice” opens it in WhatsApp.
         </p>

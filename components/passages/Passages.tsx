@@ -117,7 +117,7 @@ export function Passages() {
     <div ref={root}>
       <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
         <div className="min-w-0">
-          <h3 className="display text-4xl md:text-5xl">Watch it find the evidence</h3>
+          <h3 className="display text-[2.75rem] md:text-6xl">Watch it find the evidence</h3>
           <p className="mt-4 max-w-[34rem] text-lg text-muted">
             Every dot is one of the 154 passages Kestrel can read, with similar ones close together. A question lands among the ones it needs.
           </p>

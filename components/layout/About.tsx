@@ -6,7 +6,7 @@ export function About() {
     <section aria-labelledby="about-title" id="about" className="over bg-panel">
       <div className="shell grid gap-x-16 gap-y-12 py-20 md:py-28 lg:grid-cols-[5fr_7fr]">
         <div>
-          <h2 id="about-title" className="display text-4xl md:text-5xl" data-rise>About me</h2>
+          <h2 id="about-title" className="display text-[2.75rem] md:text-6xl" data-rise>About me</h2>
           <div className="mt-7 max-w-[34rem] space-y-4 text-xl leading-normal">
             <p>
               Most of what I build starts with a concrete problem, like a shop that still bills on

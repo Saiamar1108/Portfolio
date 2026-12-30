@@ -7,7 +7,7 @@ export async function Ratings() {
   return (
     <section aria-labelledby="ratings-title" id="ratings" className="over dark-room dark-chart">
       <div className="shell py-20 md:py-28">
-        <h2 id="ratings-title" className="display text-4xl md:text-5xl" data-rise>Competitive programming</h2>
+        <h2 id="ratings-title" className="display text-[2.75rem] md:text-6xl" data-rise>Competitive programming</h2>
         <p className="mt-4 max-w-[40rem] text-lg text-muted">
           Each dot is a rated contest. Hover or tap one to see how it went.
         </p>
